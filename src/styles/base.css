@@ -1,0 +1,59 @@
+@import url("./tokens.css");
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--fg-paper);
+  color: var(--fg-ink);
+  font-family: var(--fg-font-ui);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  border: 1px solid var(--fg-ink);
+  border-radius: var(--fg-radius);
+  background: var(--fg-ink);
+  color: var(--fg-surface);
+  cursor: pointer;
+}
+
+button.secondary {
+  background: transparent;
+  color: var(--fg-ink);
+}
+
+.icon {
+  display: inline-grid;
+  width: 18px;
+  height: 18px;
+  place-items: center;
+}
+
+.icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.measure {
+  font-family: var(--fg-font-mono);
+  font-size: 0.92em;
+}
+
+.severity-safe {
+  color: var(--fg-safe);
+}
+
+.severity-caution {
+  color: var(--fg-caution);
+}
+
+.severity-risk {
+  color: var(--fg-risk);
+}

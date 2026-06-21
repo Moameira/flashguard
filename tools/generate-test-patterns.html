@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FlashGuard Test Patterns</title>
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        background: #e9e1d4;
+        color: #29251f;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        margin: 0;
+      }
+      main { margin: 0 auto; max-width: 920px; padding: 32px; }
+      h1 {
+        border-bottom: 1px solid #c9bca9;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 42px;
+        font-weight: 500;
+        margin: 0 0 18px;
+        padding-bottom: 18px;
+      }
+      p { color: #60594f; line-height: 1.5; }
+      .patterns { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+      section { background: #f5efe5; border: 1px solid #c9bca9; padding: 14px; }
+      h2 { font-size: 18px; font-weight: 600; margin: 0 0 10px; }
+      canvas, video { border: 1px solid #c9bca9; display: block; width: 100%; }
+      video { margin-top: 8px; }
+      button {
+        background: #29251f;
+        border: 1px solid #29251f;
+        color: #f5efe5;
+        cursor: pointer;
+        font: inherit;
+        margin-top: 10px;
+        min-height: 38px;
+        padding: 0 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Generated scan fixtures</h1>
+      <p>Start one pattern, then run FlashGuard's 15 second scan from the extension popup. The page is self-contained so it can be opened directly from disk.</p>
+      <div class="patterns">
+        <section>
+          <h2>Safe control</h2>
+          <canvas data-pattern="safe" width="320" height="180"></canvas>
+          <video muted autoplay playsinline></video>
+          <button type="button" data-start="safe">Start safe pattern</button>
+        </section>
+        <section>
+          <h2>General flash risk</h2>
+          <canvas data-pattern="general-risk" width="320" height="180"></canvas>
+          <video muted autoplay playsinline></video>
+          <button type="button" data-start="general-risk">Start luminance risk</button>
+        </section>
+        <section>
+          <h2>Red flash risk</h2>
+          <canvas data-pattern="red-risk" width="320" height="180"></canvas>
+          <video muted autoplay playsinline></video>
+          <button type="button" data-start="red-risk">Start red risk</button>
+        </section>
+      </div>
+    </main>
+    <script>
+      const canvases = [...document.querySelectorAll("canvas[data-pattern]")];
+      let activePattern = null;
+      let startedAt = 0;
+
+      for (const canvas of canvases) {
+        const video = canvas.parentElement.querySelector("video");
+        if (canvas.captureStream) {
+          video.srcObject = canvas.captureStream(30);
+        }
+        drawIdle(canvas);
+      }
+
+      for (const button of document.querySelectorAll("button[data-start]")) {
+        button.addEventListener("click", () => {
+          activePattern = button.dataset.start;
+          startedAt = performance.now();
+          for (const other of document.querySelectorAll("button[data-start]")) {
+            other.textContent = other === button ? "Running" : other.textContent.replace("Running", "Start");
+          }
+        });
+      }
+
+      function drawIdle(canvas) {
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#e9e1d4";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.strokeStyle = "#c9bca9";
+        ctx.strokeRect(24, 24, canvas.width - 48, canvas.height - 48);
+        ctx.fillStyle = "#60594f";
+        ctx.font = "16px system-ui, sans-serif";
+        ctx.fillText("Start a pattern", 96, 96);
+      }
+
+      function draw(canvas, t) {
+        const ctx = canvas.getContext("2d");
+        const pattern = canvas.dataset.pattern;
+
+        if (pattern !== activePattern) {
+          drawIdle(canvas);
+          return;
+        }
+
+        const elapsed = t - startedAt;
+        const hz = pattern === "safe" ? 1 : 6;
+        const on = Math.floor(elapsed / (1000 / hz)) % 2 === 0;
+        ctx.fillStyle = "#e9e1d4";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        if (pattern === "safe") {
+          ctx.fillStyle = "#607d65";
+          ctx.fillRect(40 + Math.sin(elapsed / 600) * 20, 50, 90, 80);
+          return;
+        }
+
+        ctx.fillStyle = pattern === "red-risk"
+          ? (on ? "#ff0000" : "#1e1515")
+          : (on ? "#ffffff" : "#111111");
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.strokeStyle = "#c9bca9";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(20, 20, canvas.width - 40, canvas.height - 40);
+      }
+
+      function loop(t) {
+        for (const canvas of canvases) draw(canvas, t);
+        requestAnimationFrame(loop);
+      }
+
+      requestAnimationFrame(loop);
+    </script>
+  </body>
+</html>

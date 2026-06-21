@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+.DS_Store
+.env
+.env.*
+*.pem
+*.key
+*.log
+*.tmp
+*.webm
+*.mp4

@@ -1,0 +1,143 @@
+.report-shell {
+  margin: 0 auto;
+  max-width: 1180px;
+  padding: var(--fg-space-6);
+}
+
+.report-header {
+  align-items: end;
+  border-bottom: 1px solid var(--fg-rule);
+  display: flex;
+  gap: var(--fg-space-5);
+  justify-content: space-between;
+  padding-bottom: var(--fg-space-5);
+}
+
+.kicker,
+.label {
+  color: var(--fg-ink-soft);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+h1,
+h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 500;
+}
+
+h1 {
+  font-size: clamp(32px, 5vw, 58px);
+  line-height: 1;
+  margin: var(--fg-space-2) 0 0;
+  max-width: 760px;
+}
+
+h2 {
+  font-size: 28px;
+  margin: 0;
+}
+
+.severity-badge {
+  border: 1px solid currentColor;
+  min-width: 96px;
+  padding: var(--fg-space-2) var(--fg-space-3);
+  text-align: center;
+}
+
+.summary-grid {
+  border-bottom: 1px solid var(--fg-rule);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-bottom: var(--fg-space-6);
+}
+
+.summary-grid > div {
+  display: grid;
+  gap: var(--fg-space-2);
+  min-height: 92px;
+  padding: var(--fg-space-4);
+}
+
+.summary-grid > div + div {
+  border-left: 1px solid var(--fg-rule);
+}
+
+.timeline-section,
+.segments-section {
+  margin-top: var(--fg-space-6);
+}
+
+.section-heading {
+  align-items: baseline;
+  display: flex;
+  gap: var(--fg-space-4);
+  justify-content: space-between;
+  margin-bottom: var(--fg-space-4);
+}
+
+.section-heading p {
+  color: var(--fg-ink-soft);
+  margin: 0;
+  max-width: 520px;
+}
+
+canvas {
+  background: var(--fg-surface);
+  border: 1px solid var(--fg-rule);
+  display: block;
+  height: auto;
+  max-width: 100%;
+  width: 100%;
+}
+
+.error-message {
+  border: 1px solid var(--fg-risk);
+  color: var(--fg-risk);
+  margin: 0 0 var(--fg-space-4);
+  padding: var(--fg-space-3);
+}
+
+.segment-list {
+  border-top: 1px solid var(--fg-rule);
+}
+
+.segment-row {
+  align-items: center;
+  border-bottom: 1px solid var(--fg-rule);
+  display: grid;
+  gap: var(--fg-space-4);
+  grid-template-columns: 140px 1fr 130px 130px;
+  padding: var(--fg-space-3) 0;
+}
+
+.segment-row p {
+  margin: 0;
+}
+
+@media (max-width: 760px) {
+  .report-shell {
+    padding: var(--fg-space-4);
+  }
+
+  .report-header,
+  .section-heading {
+    align-items: start;
+    display: grid;
+  }
+
+  .summary-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .summary-grid > div {
+    border-left: 0 !important;
+    border-top: 1px solid var(--fg-rule);
+  }
+
+  .segment-row {
+    grid-template-columns: 1fr;
+  }
+}

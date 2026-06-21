@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FlashGuard</title>
+    <link rel="stylesheet" href="../styles/base.css">
+    <link rel="stylesheet" href="./popup.css">
+  </head>
+  <body>
+    <main class="popup-shell">
+      <header>
+        <p class="kicker">FlashGuard</p>
+        <h1>Video flash review</h1>
+      </header>
+
+      <section class="status-panel" aria-live="polite">
+        <div>
+          <span class="label">Page videos</span>
+          <strong id="videoCount" class="measure">0</strong>
+        </div>
+        <div>
+          <span class="label">Scans running</span>
+          <strong id="scanCount" class="measure">0</strong>
+        </div>
+        <div>
+          <span class="label">Monitor</span>
+          <strong id="watchState" class="measure">Off</strong>
+        </div>
+      </section>
+
+      <div class="actions">
+        <button id="scanPage" type="button"><span class="icon" data-icon="eye"></span>15 sec scan</button>
+        <button id="watchMode" class="secondary" type="button"><span class="icon" data-icon="waveform"></span>Watch mode</button>
+        <button id="openReport" class="secondary" type="button"><span class="icon" data-icon="waveform"></span>Report</button>
+      </div>
+
+      <label class="upload-line">
+        <span><span class="icon" data-icon="upload"></span>Upload video</span>
+        <input id="fileInput" type="file" accept=".mp4,.m4v,.mov,.webm,.ogv,.ogg,video/mp4,video/quicktime,video/webm,video/ogg">
+      </label>
+
+      <section class="settings-panel">
+        <label><input id="autoScan" type="checkbox"> Auto-scan page videos</label>
+        <label><input id="dimOnRisk" type="checkbox"> Dim video on risk</label>
+        <label><input id="pauseOnRisk" type="checkbox"> Pause video on risk</label>
+      </section>
+
+      <p id="message" class="message">Ready to scan the current tab for 15 seconds. Stay on the video until the report opens.</p>
+    </main>
+    <script type="module" src="./popup.js"></script>
+  </body>
+</html>

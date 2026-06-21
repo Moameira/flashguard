@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FlashGuard Report</title>
+    <link rel="stylesheet" href="../styles/base.css">
+    <link rel="stylesheet" href="./report.css">
+  </head>
+  <body>
+    <main class="report-shell">
+      <header class="report-header">
+        <div>
+          <p class="kicker">FlashGuard</p>
+          <h1 id="title">Video flash report</h1>
+        </div>
+        <strong id="severityBadge" class="severity-badge">Safe</strong>
+      </header>
+
+      <section class="summary-grid">
+        <div>
+          <span class="label">Frames sampled</span>
+          <strong id="frames" class="measure">0</strong>
+        </div>
+        <div>
+          <span class="label">Sampling rate</span>
+          <strong id="sampleRate" class="measure">0 Hz</strong>
+        </div>
+        <div>
+          <span class="label">Grid</span>
+          <strong id="grid" class="measure">0 x 0</strong>
+        </div>
+        <div>
+          <span class="label">Flagged windows</span>
+          <strong id="segments" class="measure">0</strong>
+        </div>
+      </section>
+
+      <section class="timeline-section">
+        <div class="section-heading">
+          <h2>Timeline</h2>
+          <p>General luminance and red-flash events are plotted by time and screen-area estimate.</p>
+        </div>
+        <p id="errorMessage" class="error-message" hidden></p>
+        <canvas id="timeline" width="1120" height="360"></canvas>
+      </section>
+
+      <section class="segments-section">
+        <div class="section-heading">
+          <h2>Segments</h2>
+          <p>Each row shows the threshold family that triggered the result.</p>
+        </div>
+        <div id="segmentList" class="segment-list"></div>
+      </section>
+    </main>
+    <script type="module" src="./report.js"></script>
+  </body>
+</html>

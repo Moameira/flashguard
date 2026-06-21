@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "FlashGuard",
+  "description": "Scans video for seizure-risk flash patterns using simplified WCAG/Harding-style thresholds.",
+  "version": "0.1.0",
+  "action": {
+    "default_title": "FlashGuard",
+    "default_popup": "src/popup/popup.html"
+  },
+  "background": {
+    "service_worker": "src/background/service-worker.js",
+    "type": "module"
+  },
+  "permissions": ["activeTab", "scripting", "storage", "tabs", "tabCapture", "offscreen"],
+  "host_permissions": ["<all_urls>"],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["src/content/content-script.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "src/content/*.js",
+        "src/core/*.js",
+        "src/shared/*.js",
+        "src/styles/*.css",
+        "src/worker/*.js",
+        "src/report/report.html"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
